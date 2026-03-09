@@ -1,0 +1,139 @@
+/* Base */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+}
+
+/* Hero Container */
+.hero-container {
+  min-height: 100vh;
+  padding: 40px 60px;
+  background: linear-gradient(135deg, #f5f7ff 0%, #e6f7f3 100%);
+  color: #111;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: #675aff;
+  background: #ebebff;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e1e1e;
+}
+
+.beta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a1630c;
+  background: #fef3c7;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.login-btn {
+  background: #675aff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Hero Text */
+.hero-content {
+  margin-top: 60px;
+  max-width: 700px;
+}
+
+.subheading {
+  color: #7c6aff;
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.main-heading {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 12px 0;
+  color: #111;
+}
+
+/* Gradient Text */
+.highlight {
+  background: linear-gradient(90deg, #8e8ce4, #45caff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  font-size: 16px;
+  margin: 20px 0;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+
+/* Primary Button */
+.primary-btn {
+  background: #675aff;
+  color: white;
+  font-size: 16px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Badges */
+.badges {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.badge {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.badge-purple {
+  background: #e6e4ff;
+  color: #675aff;
+}
+
+.badge-green {
+  background: #e3fcec;
+  color: #27a06e;
+}
+
+.badge-pink {
+  background: #ffe6f7;
+  color: #b83cb8;
+}

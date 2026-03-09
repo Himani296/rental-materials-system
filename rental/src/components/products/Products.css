@@ -1,0 +1,131 @@
+.products-page {
+  padding: 40px;
+}
+
+/* Header */
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Card */
+.product-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Toolbar */
+.product-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.product-toolbar input {
+  padding: 10px;
+  width: 280px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.product-toolbar button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #f3f3f3;
+  cursor: pointer;
+}
+
+.product-toolbar button.primary {
+  background: #5b4bdb;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 15px 10px;
+  color: #666;
+  border-bottom: 1px solid #eee;
+}
+
+td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.muted {
+  font-size: 12px;
+  color: #999;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status.active {
+  background: #e6f9f0;
+  color: #00a86b;
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+}
+
+.action-cell {
+  position: relative;
+}
+
+.action-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dots {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 5px 0;
+  min-width: 100px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dropdown div {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.dropdown div:hover {
+  background: #f5f5f5;
+}
