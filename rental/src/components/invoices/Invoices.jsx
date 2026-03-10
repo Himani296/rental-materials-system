@@ -4,137 +4,133 @@ import CreateInvoiceModal from "./CreateInvoicemodal";
 import { getInvoices, deleteInvoice, createInvoice, updateInvoice } from "../../Services/invoiceService";
 
 export default function Invoices() {
+  const [invoices, setInvoices] = useState([]);
+  const [showModal, setShowModal] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [openDropdown, setOpenDropdown] = useState(null);
 
-const [invoices, setInvoices] = useState([]);
-const [showModal, setShowModal] = useState(false);
+  const loadInvoices = async () => {
+    try {
+      const res = await getInvoices();
+      const invoiceList = Array.isArray(res.data)
+        ? res.data
+        : Array.isArray(res.data.invoices)
+        ? res.data.invoices
+        : [];
+      setInvoices(invoiceList);
+    } catch (err) {
+      console.log("Error loading invoices", err);
+      setInvoices([]);
+    }
+  };
 
-const loadInvoices = async () => {
+  const handleCreate = async (invoiceData) => {
+    await createInvoice(invoiceData);
+    loadInvoices();
+  };
 
-try{
+  const handleDelete = async (id) => {
+    await deleteInvoice(id);
+    loadInvoices();
+    setOpenDropdown(null);
+  };
 
-const res = await getInvoices();
+  const handleUpdate = async (id, invoiceData) => {
+    await updateInvoice(id, invoiceData);
+    loadInvoices();
+  };
 
-setInvoices(res.data || []);
+  useEffect(() => {
+    loadInvoices();
+  }, []);
 
-}catch(err){
+  return (
+    <div className="invoices-page">
+      {/* Header */}
+      <div className="page-header">
+        <h1>Invoices</h1>
+        <p>Generate invoices based on completed product movements.</p>
+      </div>
 
-console.log("Error loading invoices",err);
+      <div className="invoice-card">
+        {/* Toolbar */}
+        <div className="invoice-toolbar">
+          <input
+            placeholder="Search by invoice number, customer or challan"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button className="primary">Search</button>
+          <button onClick={loadInvoices}>Refresh</button>
 
-}
+          <div className="spacer" />
 
-};
+          <button className="primary" onClick={() => setShowModal(true)}>
+            New Invoice
+          </button>
+        </div>
 
-// Create invoice
-const handleCreate = async (invoiceData) => {
+        {/* Table */}
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Invoice </th>
+              <th>Customer</th>
+              <th>Challan Ref</th>
+              <th>Issue Date</th>
+              <th>Status</th>
+              <th>Total Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {invoices?.length > 0 ? (
+              invoices.map((inv, idx) => (
+                <tr key={inv._id}>
+                  <td>{idx + 1}</td>
+                  <td>{inv.number}</td>
+                  <td>{inv.customerName}</td>
+                  <td>{inv.challanRef}</td>
+                  <td>{inv.issueDate}</td>
+                  <td>{inv.status}</td>
+                  <td>₹ {inv.totalAmount}</td>
+                  <td className="action-cell">
+                    <div className="action-wrapper">
+                      <span
+                        className="dots"
+                        onClick={() =>
+                          setOpenDropdown(openDropdown === inv._id ? null : inv._id)
+                        }
+                      >
+                        ⋮
+                      </span>
 
-await createInvoice(invoiceData);
+                      {openDropdown === inv._id && (
+                        <div className="dropdown">
+                          <div onClick={() => alert("View")}>View</div>
+                          <div onClick={() => handleDelete(inv._id)}>Delete</div>
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="8" className="empty">
+                  No invoices found
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
 
-loadInvoices();
-
-};
-
-// Delete invoice
-const handleDelete = async (id) => {
-
-await deleteInvoice(id);
-
-loadInvoices();
-
-};
-
-// Update invoice
-const handleUpdate = async (id, invoiceData) => {
-
-await updateInvoice(id, invoiceData);
-
-loadInvoices();
-
-};
-
-useEffect(() => {
-
-loadInvoices();
-
-}, []);
-
-return (
-
-<div className="page-wrapper">
-
-<div className="card-container">
-
-<h1>Invoices</h1>
-<p>Generate invoices based on completed product movements.</p>
-
-<button
-className="primary-btn"
-onClick={() => setShowModal(true)}
->
-New Invoice
-</button>
-
-<table className="invoice-table">
-
-<thead>
-<tr>
-<th>No.</th>
-<th>Invoice #</th>
-<th>Customer</th>
-<th>Challan Ref</th>
-<th>Issue Date</th>
-<th>Status</th>
-<th>Total Amount</th>
-<th>Actions</th>
-</tr>
-</thead>
-
-<tbody>
-
-{invoices?.map((inv, idx) => (
-
-<tr key={inv._id}>
-
-<td>{idx + 1}</td>
-<td>{inv.number}</td>
-<td>{inv.customerName}</td>
-<td>{inv.challanRef}</td>
-<td>{inv.issueDate}</td>
-<td>{inv.status}</td>
-<td>₹ {inv.totalAmount}</td>
-
-<td>
-
-<button onClick={() => alert("View")}>
-View
-</button>
-
-<button onClick={() => handleDelete(inv._id)}>
-Delete
-</button>
-
-</td>
-
-</tr>
-
-))}
-
-</tbody>
-
-</table>
-
-</div>
-
-{showModal && (
-
-<CreateInvoiceModal
-onClose={() => setShowModal(false)}
-onSave={handleCreate}
-/>
-
-)}
-
-</div>
-
-);
-
+      {/* Modals */}
+      {showModal && (
+        <CreateInvoiceModal onClose={() => setShowModal(false)} onSave={handleCreate} />
+      )}
+    </div>
+  );
 }

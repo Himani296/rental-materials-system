@@ -10,7 +10,7 @@ exports.getDashboardStats = async (req, res) => {
     const products = await Product.countDocuments();
     const customers = await Customer.countDocuments();
     const invoices = await Invoice.countDocuments();
-    const Challans = await Challan.countDocuments();
+    const challans = await Challan.countDocuments();
 
     res.json({
       products,
